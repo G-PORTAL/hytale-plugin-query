@@ -17,6 +17,10 @@
             <id>hytale-release</id>
             <url>https://maven.hytale.com/release</url>
         </repository>
+        <repository>
+            <id>hytale-pre-release</id>
+            <url>https://maven.hytale.com/pre-release</url>
+        </repository>
     </repositories>
 
     <properties>
@@ -35,7 +39,7 @@
         <dependency>
             <groupId>com.hypixel.hytale</groupId>
             <artifactId>Server</artifactId>
-            <version>0.7.7</version>
+            <version>0.8.0-pre.7</version>
         </dependency>
     </dependencies>
 
