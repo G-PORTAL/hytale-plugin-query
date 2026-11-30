@@ -37,8 +37,10 @@ jobs:
           s/.*<version>\(.*\)<\/version>.*/\1/p
           }' pom.xml)
           test -n "$SERVER_VERSION" || { echo "Server version not found in pom.xml"; exit 1; }
-          # Hytale rejects a bare version unless the patch is 0 -> target the whole minor line (0.7.2 -> ^0.7.0)
-          SERVER_RANGE="^${SERVER_VERSION%.*}.0"
+          # Target the whole minor line, including its pre-releases (0.7.2 -> ^0.7.0-0, 0.8.0-pre.7 -> ^0.8.0-0).
+          # Hytale applies npm pre-release rules: ^0.8.0 alone does not match 0.8.0-pre.x, ^0.8.0-0 does.
+          SERVER_BASE="${SERVER_VERSION%%-*}"
+          SERVER_RANGE="^${SERVER_BASE%.*}.0-0"
           sed -i "s/\"ServerVersion\": \".*\"/\"ServerVersion\": \"$SERVER_RANGE\"/" src/main/resources/manifest.json
           grep '"ServerVersion"' src/main/resources/manifest.json
 
