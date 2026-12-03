@@ -39,7 +39,7 @@
         <dependency>
             <groupId>com.hypixel.hytale</groupId>
             <artifactId>Server</artifactId>
-            <version>0.8.0-pre.7</version>
+            <version>0.8.0-pre.8</version>
         </dependency>
     </dependencies>
 
